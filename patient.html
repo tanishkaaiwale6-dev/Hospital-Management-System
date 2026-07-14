@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient Details</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2 align="center">Patient Details</h2>
+
+<form class="patient-form" id="patientForm">
+
+    <label>Name</label><br>
+    <input type="text" id="name" placeholder="Enter Name"><br><br>
+
+    <label>Age</label><br>
+    <input type="number" id="age" placeholder="Enter Age"><br><br>
+
+    <label>Contact Number</label><br>
+    <input type="text" id="contact" placeholder="Enter Contact"><br><br>
+
+    <button type="submit">Submit</button>
+
+</form>
+
+<div id="output"></div>
+
+<script>
+document.getElementById("patientForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let age = document.getElementById("age").value;
+    let contact = document.getElementById("contact").value;
+
+    document.getElementById("output").innerHTML =
+        "<h3>Patient Details</h3>" +
+        "<p><b>Name:</b> " + name + "</p>" +
+        "<p><b>Age:</b> " + age + "</p>" +
+        "<p><b>Contact:</b> " + contact + "</p>";
+});
+</script>
+
+</body>
+</html>

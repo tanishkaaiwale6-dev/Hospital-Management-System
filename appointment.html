@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Appointment</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2 align="center">Book Appointment</h2>
+
+<form class="appointment-form" id="appointmentForm">
+
+<label>Full Name</label>
+<input type="text" id="name" placeholder="Enter your name">
+<label>Age</label>
+<input type="number" id="age" placeholder="Enter your age">
+
+<label>Gender</label>
+<select id="gender">
+    <option>Male</option>
+    <option>Female</option>
+    <option>Other</option>
+</select>
+
+<label>Phone Number</label>
+<input type="tel" id="phone" placeholder="Enter phone number">
+
+<label>Select Doctor</label>
+<select id="doctor">
+    <option>Dr. Amit Sharma</option>
+    <option>Dr. Priya Patil</option>
+    <option>Dr. Rahul Deshmukh</option>
+</select>
+
+<label>Appointment Date</label>
+<input type="date" id="date">
+
+<input type="submit" value="Book Appointment">
+<div id="result"></div>
+</form>
+
+<script>
+   
+document.getElementById("appointmentForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let age = document.getElementById("age").value;
+    let gender = document.getElementById("gender").value;
+    let phone = document.getElementById("phone").value;
+    let doctor = document.getElementById("doctor").value;
+    let date = document.getElementById("date").value;
+
+    document.getElementById("result").innerHTML = `
+        <h3>Appointment Booked Successfully ✅</h3>
+        <p><b>Name:</b> ${name}</p>
+        <p><b>Age:</b> ${age}</p>
+        <p><b>Gender:</b> ${gender}</p>
+        <p><b>Phone:</b> ${phone}</p>
+        <p><b>Doctor:</b> ${doctor}</p>
+        <p><b>Date:</b> ${date}</p>
+    `;
+});
+</script>
+
+
+</body>
+</html>
